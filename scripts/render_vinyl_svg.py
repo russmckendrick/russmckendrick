@@ -179,7 +179,7 @@ def update_readme(html: str) -> None:
         re.escape(MARKER_START) + r".*?" + re.escape(MARKER_END),
         re.DOTALL,
     )
-    updated, n = pattern.subn(block, text)
+    updated, n = pattern.subn(lambda _m: block, text)
     if n == 0:
         raise SystemExit(f"Markers {MARKER_START}/{MARKER_END} not found in README.md")
     README.write_text(updated)
